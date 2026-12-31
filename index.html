@@ -5,49 +5,81 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Carte de visite professionnelle de Thomas Mellina, Conducteur de travaux SES chez SNCF Réseau.">
+  <meta name="description" content="Carte de visite professionnelle de Thomas Mellina, conducteur de travaux SES chez SNCF Réseau.">
+  <meta name="robots" content="index,follow">
   <meta property="og:type" content="profile">
+  <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Thomas Mellina — SNCF Réseau">
   <meta property="og:description" content="Conducteur de travaux SES · Infrapôle Rhodanien · UTM Drôme Ardèche">
+  <meta property="og:url" content="https://tomsncf.github.io/">
+  <meta property="og:image" content="https://tomsncf.github.io/assets/social-card-v4.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Portrait de Thomas Mellina et carte de visite SNCF Réseau">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Thomas Mellina — SNCF Réseau">
+  <meta name="twitter:description" content="Conducteur de travaux SES · Infrapôle Rhodanien · UTM Drôme Ardèche">
+  <meta name="twitter:image" content="https://tomsncf.github.io/assets/social-card-v4.jpg">
   <title>Thomas Mellina — SNCF Réseau</title>
+  <link rel="canonical" href="https://tomsncf.github.io/">
   <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
   <style>
     :root {
-      /* Palette SNCF – Charte graphique de mars 2023 */
-      --sncf-ceruleen: #0084d4;
-      --sncf-bleu-marine: #00205b;
+      /* Couleurs issues de la charte graphique SNCF – mars 2023 */
+      --sncf-white: #ffffff;
+      --sncf-cerulean: #0084d4;
+      --sncf-blue-horizon: #a4c8e1;
+      --sncf-blue-marine: #00205b;
       --sncf-cobalt: #003865;
-      --sncf-bleu-horizon: #a4c8e1;
-      --sncf-carbone: #3d3935;
-      --sncf-gris: #d0d3d4;
-      --sncf-blanc: #ffffff;
-      --surface-soft: #f6f8f9;
-      --text-muted: #59636b;
-      --focus: #003865;
+      --sncf-carbon: #3d3935;
+      --sncf-grey: #d0d3d4;
+
+      --page: var(--sncf-white);
+      --surface: var(--sncf-white);
+      --text: var(--sncf-carbon);
+      --heading: var(--sncf-blue-marine);
+      --action: var(--sncf-cobalt);
+      --border: var(--sncf-grey);
+      --content-width: 460px;
       --card-radius: 22px;
-      --content-width: 470px;
     }
 
-    * { box-sizing: border-box; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-    html { background: var(--surface-soft); }
+    html {
+      min-width: 280px;
+      background: var(--page);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
 
     body {
-      margin: 0;
       min-height: 100vh;
       min-height: 100svh;
+      margin: 0;
       padding: 18px 14px;
-      padding: max(18px, env(safe-area-inset-top, 0px))
-               max(14px, env(safe-area-inset-right, 0px))
-               max(18px, env(safe-area-inset-bottom, 0px))
-               max(14px, env(safe-area-inset-left, 0px));
+      padding:
+        max(18px, env(safe-area-inset-top, 0px))
+        max(14px, env(safe-area-inset-right, 0px))
+        max(18px, env(safe-area-inset-bottom, 0px))
+        max(14px, env(safe-area-inset-left, 0px));
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: var(--sncf-carbone);
-      background: var(--surface-soft);
-      font-family: "Avenir Next", Avenir, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background: var(--page);
+      /* Avenir est privilégiée lorsqu'elle est installée. Les solutions de repli
+         évitent tout téléchargement de police non fourni/licencié. */
+      font-family: Avenir, "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
@@ -56,93 +88,100 @@
       width: 100%;
       max-width: var(--content-width);
       overflow: hidden;
-      background: var(--sncf-blanc);
-      border: 1px solid #e6e9eb;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--card-radius);
-      box-shadow: 0 12px 34px rgba(0, 32, 91, 0.075);
+      box-shadow: 0 10px 30px rgba(0, 32, 91, 0.07);
     }
 
     .top-line {
-      height: 6px;
-      background: var(--sncf-ceruleen);
+      height: 5px;
+      background: var(--sncf-cerulean);
     }
 
-    .content { padding: 27px 25px 24px; }
+    .content {
+      padding: 27px 25px 24px;
+    }
 
     .identity {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       margin: 0 0 18px;
     }
 
     .portrait {
       display: block;
-      width: 88px;
-      height: 88px;
-      flex: 0 0 88px;
+      width: 92px;
+      height: 92px;
+      flex: 0 0 92px;
       object-fit: cover;
       object-position: center 34%;
-      border: 3px solid var(--sncf-bleu-horizon);
+      border: 3px solid var(--sncf-blue-horizon);
       border-radius: 50%;
-      background: #edf4f8;
+      background: var(--sncf-white);
+    }
+
+    .identity-copy {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .eyebrow {
-      margin: 0 0 7px;
+      margin: 0 0 5px;
       color: var(--sncf-cobalt);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.35;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.4;
     }
 
     h1 {
-      margin: 0 0 6px;
-      color: var(--sncf-bleu-marine);
-      font-size: 22px;
-      font-size: clamp(18px, 5.4vw, 22px);
-      font-weight: 750;
+      margin: 0 0 5px;
+      color: var(--heading);
+      font-size: clamp(19px, 5vw, 22px);
+      font-weight: 900;
       line-height: 1.12;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.025em;
+      overflow-wrap: anywhere;
     }
 
     .role {
       margin: 0;
-      color: var(--sncf-carbone);
-      font-size: 14px;
-      font-weight: 600;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
       line-height: 1.4;
     }
 
     .organization {
       margin: 0;
-      color: var(--sncf-bleu-marine);
-      font-size: 14px;
-      font-weight: 650;
-      line-height: 1.5;
+      color: var(--heading);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
     }
 
     .organization-detail {
-      margin: 3px 0 0;
-      color: var(--text-muted);
-      font-size: 12px;
-      line-height: 1.55;
+      margin: 4px 0 0;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
     }
 
     .separator {
       height: 1px;
-      margin: 19px 0 17px;
+      margin: 20px 0 17px;
       border: 0;
-      background: var(--sncf-gris);
+      background: var(--border);
     }
 
     .section-label {
-      margin: 0 0 10px;
-      color: var(--sncf-bleu-marine);
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 1.4;
+      margin: 0 0 11px;
+      color: var(--heading);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
     }
 
     .contact-list {
@@ -152,15 +191,15 @@
     }
 
     .contact-link {
-      min-height: 56px;
+      min-height: 60px;
       display: flex;
       align-items: center;
       gap: 13px;
       padding: 11px 13px;
-      border: 1px solid #e3e7e9;
+      border: 1px solid var(--border);
       border-radius: 13px;
-      color: var(--sncf-carbone);
-      background: var(--sncf-blanc);
+      color: var(--text);
+      background: var(--surface);
       text-decoration: none;
       overflow-wrap: anywhere;
       -webkit-tap-highlight-color: transparent;
@@ -169,27 +208,30 @@
 
     .contact-link:focus-visible,
     .save-contact:focus-visible {
-      outline: 3px solid var(--focus);
+      outline: 3px solid var(--sncf-cerulean);
       outline-offset: 3px;
     }
 
-    .contact-link:active { transform: translateY(1px); }
+    .contact-link:active,
+    .save-contact:active {
+      transform: translateY(1px);
+    }
 
     .icon-box {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
       display: grid;
       place-items: center;
       border-radius: 10px;
-      color: var(--sncf-bleu-marine);
-      background: var(--sncf-bleu-horizon);
+      color: var(--sncf-blue-marine);
+      background: var(--sncf-blue-horizon);
     }
 
     .icon-box svg,
     .save-contact svg {
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       display: block;
       fill: none;
       stroke: currentColor;
@@ -198,28 +240,32 @@
       stroke-linejoin: round;
     }
 
-    .link-copy { min-width: 0; display: block; }
+    .link-copy {
+      min-width: 0;
+      display: block;
+    }
 
     .link-label {
       display: block;
       margin-bottom: 2px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 500;
-      line-height: 1.3;
+      color: var(--sncf-carbon);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
     }
 
     .link-value {
       display: block;
-      color: var(--sncf-bleu-marine);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.35;
+      color: var(--heading);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
     }
 
     .save-contact {
       width: 100%;
-      min-height: 54px;
+      min-height: 56px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -228,38 +274,40 @@
       padding: 14px 16px;
       border: 0;
       border-radius: 13px;
-      color: var(--sncf-blanc);
-      background: var(--sncf-cobalt);
+      color: var(--sncf-white);
+      background: var(--action);
       font: inherit;
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      line-height: 1.25;
+      line-height: 1.3;
       text-align: center;
       text-decoration: none;
       -webkit-tap-highlight-color: transparent;
       transition: background-color 140ms ease, transform 140ms ease;
     }
 
-    .save-contact:active { background: var(--sncf-bleu-marine); transform: translateY(1px); }
-
     .location {
-      margin-top: 20px;
+      margin-top: 21px;
       padding: 15px 15px 14px;
-      border-radius: 13px;
-      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sncf-cerulean);
+      border-radius: 0 13px 13px 0;
+      background: var(--sncf-white);
     }
 
     .location-heading {
       margin: 0 0 6px;
-      color: var(--sncf-bleu-marine);
-      font-size: 12px;
-      font-weight: 700;
+      color: var(--heading);
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1.45;
     }
 
     .location-address {
       margin: 0;
-      color: var(--sncf-carbone);
-      font-size: 13px;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 400;
       line-height: 1.55;
     }
 
@@ -267,48 +315,72 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 7px;
-      padding: 16px 20px 18px;
-      border-top: 1px solid #e9ecee;
-      background: #fbfcfc;
+      gap: 0;
+      padding: 25px 24px 25px;
+      border-top: 1px solid var(--border);
+      background: var(--sncf-white);
       text-align: center;
     }
 
     .sncf-logo {
       display: block;
-      width: 78px;
+      width: 86px;
       height: auto;
-      max-height: 42px;
       object-fit: contain;
-    }
-
-    .footer-caption {
-      margin: 0;
-      color: var(--text-muted);
-      font-size: 10px;
-      line-height: 1.5;
     }
 
     @media (hover: hover) {
       .contact-link:hover {
-        border-color: var(--sncf-bleu-horizon);
-        background: #f7fbfd;
+        border-color: var(--sncf-blue-horizon);
+        background: var(--sncf-white);
       }
-      .save-contact:hover { background: var(--sncf-bleu-marine); }
+
+      .save-contact:hover {
+        background: var(--sncf-blue-marine);
+      }
     }
 
     @media (max-width: 360px) {
-      .content { padding: 22px 18px 20px; }
-      .identity { gap: 11px; }
-      .portrait { width: 76px; height: 76px; flex-basis: 76px; }
-      h1 { font-size: clamp(18px, 5.4vw, 20px); }
-      .eyebrow { font-size: 10px; }
-      .role { font-size: 13px; }
-      .organization-detail { font-size: 11px; }
+      body {
+        padding-left: max(10px, env(safe-area-inset-left, 0px));
+        padding-right: max(10px, env(safe-area-inset-right, 0px));
+      }
+
+      .content {
+        padding: 22px 17px 20px;
+      }
+
+      .identity {
+        gap: 9px;
+      }
+
+      .portrait {
+        width: 74px;
+        height: 74px;
+        flex-basis: 74px;
+      }
+
+      h1 {
+        font-size: 19px;
+      }
+
+      .role {
+        font-size: 14px;
+      }
+
+      .organization-detail {
+        font-size: 13px;
+      }
+
+      .link-value {
+        font-size: 14px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+      *,
+      *::before,
+      *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
         animation-duration: 0.01ms !important;
@@ -325,15 +397,15 @@
       <header class="identity">
         <img
           class="portrait"
-          src="./assets/portrait.jpg"
-          alt="Portrait de Thomas Mellina"
-          width="100"
-          height="100"
+          src="./assets/portrait-v4.jpg"
+          alt="Portrait professionnel de Thomas Mellina"
+          width="480"
+          height="480"
           decoding="async"
           fetchpriority="high"
         >
-        <div>
-          <p class="eyebrow">Carte de visite numérique</p>
+        <div class="identity-copy">
+          <p class="eyebrow">Carte de visite professionnelle</p>
           <h1 id="person-name">Thomas Mellina</h1>
           <p class="role">Conducteur de travaux SES</p>
         </div>
@@ -349,27 +421,27 @@
         <div class="contact-list">
           <a class="contact-link" href="mailto:thomas.mellina@reseau.sncf.fr" aria-label="Envoyer un e-mail à Thomas Mellina">
             <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m4 7 8 6 8-6"></path></svg>
             </span>
             <span class="link-copy">
               <span class="link-label">E-mail professionnel</span>
-              <span class="link-value">thomas.mellina@reseau.sncf.fr</span>
+              <span class="link-value">thomas.mellina@<wbr>reseau.<wbr>sncf.fr</span>
             </span>
           </a>
 
           <a class="contact-link" href="tel:+33607894194" aria-label="Appeler Thomas Mellina au 06 07 89 41 94">
             <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h3l1.5 4-2 1.7a15 15 0 0 0 5.8 5.8L17 12.5l4 1.5v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.9-3 2-3Z"></path></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" aria-hidden="true"><path d="M7 3h3l1.5 4-2 1.7a15 15 0 0 0 5.8 5.8L17 12.5l4 1.5v3c0 1.1-.9 2-2 2C10.7 19 5 13.3 5 6c0-1.7.9-3 2-3Z"></path></svg>
             </span>
             <span class="link-copy">
               <span class="link-label">Téléphone mobile</span>
-              <span class="link-value">+33 (0)6 07 89 41 94</span>
+              <span class="link-value">+33 6 07 89 41 94</span>
             </span>
           </a>
 
           <a class="contact-link" href="https://www.linkedin.com/in/thomas-mellina-585655238/" target="_blank" rel="noopener noreferrer" aria-label="Ouvrir le profil LinkedIn de Thomas Mellina">
             <span class="icon-box" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path><circle cx="5" cy="5" r="1"></circle></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="#00205b" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10"></path><circle cx="5" cy="5" r="1"></circle></svg>
             </span>
             <span class="link-copy">
               <span class="link-label">Profil professionnel</span>
@@ -378,8 +450,14 @@
           </a>
         </div>
 
-        <a class="save-contact" href="./Thomas_Mellina.vcf" type="text/vcard" download="Thomas_Mellina.vcf" aria-label="Ouvrir la fiche vCard de Thomas Mellina pour l'ajouter aux contacts">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="9.5" cy="7" r="4"></circle><path d="M19 8v6M16 11h6"></path></svg>
+        <a
+          class="save-contact"
+          href="./Thomas_Mellina.vcf?v=4"
+          type="text/vcard"
+          download="Thomas_Mellina.vcf"
+          aria-label="Télécharger la fiche contact de Thomas Mellina au format vCard"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="9.5" cy="7" r="4"></circle><path d="M19 8v6M16 11h6"></path></svg>
           <span>Ajouter à mes contacts</span>
         </a>
       </section>
@@ -391,8 +469,15 @@
     </section>
 
     <footer class="card-footer">
-      <img class="sncf-logo" src="./assets/logo-sncf.png" alt="Logo SNCF" width="399" height="209">
-      <p class="footer-caption">SNCF Réseau</p>
+      <img
+        class="sncf-logo"
+        src="./assets/logo-sncf.png"
+        alt="Logo iconique SNCF"
+        width="399"
+        height="209"
+        loading="lazy"
+        decoding="async"
+      >
     </footer>
   </main>
 </body>
