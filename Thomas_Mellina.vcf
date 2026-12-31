@@ -2,7 +2,8 @@ BEGIN:VCARD
 VERSION:3.0
 N:Mellina;Thomas;;;
 FN:Thomas MELLINA
-ORG:SNCF Réseau;Infrapôle Rhodanien - UMT Drôme Ardèche - Groupe Organisation Production
+ORG:SNCF Réseau;Infrapôle Rhodanien;UTM Drôme Ardèche;
+ Groupe Organisation Production
 TITLE:Conducteur de travaux SES
 TEL;TYPE=CELL,WORK:+33607894194
 EMAIL;TYPE=INTERNET,WORK:thomas.mellina@reseau.sncf.fr
